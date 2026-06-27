@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Winnie Happi" />
+  <meta name="description" content="Shop plus-size jeans at The Potelee Shop" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/potelee.css" />
+  <title>Jeans — The Potelee Shop</title>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="../index.html">Potelee</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="product1.html" class="active">Jeans</a></li>
+    <li><a href="product2.html">Dresses</a></li>
+    <li><a href="product3.html">Tops</a></li>
+    <li><a href="product4.html">Skirts</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <a href="cart.html" class="nav-cart"><i class="fa-solid fa-bag-shopping"></i> Cart</a>
+</nav>
+<div class="page-banner">
+  <span class="eyebrow">Collection</span>
+  <h1>Our Jeans</h1>
+  <p>High-rise, wide-leg, straight-cut — every style designed to hug your curves in all the right places.</p>
+</div>
+<section class="product-section">
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all',this)">All styles</button>
+    <button class="filter-btn" onclick="filterProducts('high-rise',this)">High-rise</button>
+    <button class="filter-btn" onclick="filterProducts('wide-leg',this)">Wide-leg</button>
+    <button class="filter-btn" onclick="filterProducts('straight',this)">Straight</button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+<div id="toast">✓ Added to cart</div>
+<footer>
+  <p class="footer-brand">The Potelee Shop</p>
+  <div class="footer-socials">
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+  </div>
+  <p>Powered with love by Winnie Happi &copy; 2024</p>
+</footer>
+<script>
+  const products = [
+    {id:1,name:'High-Rise Skinny',price:'$110.00',img:'jeansimages/jeans1.png',tag:'Bestseller',style:'high-rise',sizes:['1X','2X','3X','4X']},
+    {id:2,name:'Wide-Leg Trouser',price:'$130.00',img:'jeansimages/jeans2.png',tag:'New in',style:'wide-leg',sizes:['1X','2X','3X']},
+    {id:3,name:'Straight Relaxed',price:'$120.00',img:'jeansimages/jeans3.png',tag:'',style:'straight',sizes:['2X','3X','4X']},
+    {id:4,name:'High-Rise Flare',price:'$125.00',img:'jeansimages/jeans4.png',tag:'Fan fave',style:'high-rise',sizes:['1X','2X','3X','4X']},
+    {id:5,name:'Wide-Leg Crop',price:'$115.00',img:'jeansimages/jeans5.png',tag:'',style:'wide-leg',sizes:['1X','2X','3X']},
+    {id:6,name:'Straight Dark Wash',price:'$135.00',img:'jeansimages/jeans6.png',tag:'New in',style:'straight',sizes:['2X','3X','4X','5X']},
+    {id:7,name:'High-Rise Mom Jean',price:'$118.00',img:'jeansimages/jeans7.png',tag:'',style:'high-rise',sizes:['1X','2X','3X']},
+    {id:8,name:'Wide-Leg Raw Hem',price:'$140.00',img:'jeansimages/jeans8.png',tag:'',style:'wide-leg',sizes:['2X','3X','4X']},
+    {id:9,name:'Straight White Jean',price:'$122.00',img:'jeansimages/jeans9.png',tag:'Summer pick',style:'straight',sizes:['1X','2X','3X','4X']},
+    {id:10,name:'High-Rise Jegging',price:'$112.00',img:'jeansimages/jeans10.png',tag:'',style:'high-rise',sizes:['1X','2X','3X']},
+    {id:11,name:'Wide-Leg Linen Blend',price:'$145.00',img:'jeansimages/jeans11.png',tag:'',style:'wide-leg',sizes:['2X','3X','4X']},
+    {id:12,name:'Straight Vintage Wash',price:'$128.00',img:'jeansimages/jeans12.png',tag:'',style:'straight',sizes:['1X','2X','3X','4X','5X']},
+  ];
+  function renderGrid(items) {
+    document.getElementById('productGrid').innerHTML = items.map(p => `
+      <div class="product-card">
+        <div class="product-img">
+          <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">
+          ${p.tag ? `<span class="badge">${p.tag}</span>` : ''}
+        </div>
+        <div class="product-body">
+          <p class="product-name">${p.name}</p>
+          <p class="product-price">${p.price}</p>
+          <div class="product-sizes">${p.sizes.map(s=>`<span class="size-chip">${s}</span>`).join('')}</div>
+          <button class="add-to-cart" onclick="addToCart(${p.id},this)">Add to cart</button>
+        </div>
+      </div>`).join('');
+  }
+  function filterProducts(style, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGrid(style==='all' ? products : products.filter(p=>p.style===style));
+  }
+  function addToCart(id, btn) {
+    let cart = JSON.parse(localStorage.getItem('cart')||'[]');
+    if (!cart.includes(String(id))) { cart.push(String(id)); localStorage.setItem('cart',JSON.stringify(cart)); }
+    btn.textContent='✓ Added'; btn.classList.add('added');
+    setTimeout(()=>{ btn.textContent='Add to cart'; btn.classList.remove('added'); },2000);
+    const t=document.getElementById('toast'); t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500);
+  }
+  renderGrid(products);
+</script>
+<script src="../js/potelee-ai.js"></script>
+</body>
+</html>

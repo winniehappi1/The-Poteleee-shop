@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Winnie Happi" />
+  <meta name="description" content="Shop plus-size skirts at The Potelee Shop" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/potelee.css" />
+  <title>Skirts — The Potelee Shop</title>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="../index.html">Potelee</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="product1.html">Jeans</a></li>
+    <li><a href="product2.html">Dresses</a></li>
+    <li><a href="product3.html">Tops</a></li>
+    <li><a href="product4.html" class="active">Skirts</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <a href="cart.html" class="nav-cart"><i class="fa-solid fa-bag-shopping"></i> Cart</a>
+</nav>
+
+<div class="page-banner">
+  <span class="eyebrow">Collection</span>
+  <h1>Our Skirts</h1>
+  <p>Flowy, fitted, and fabulous in every length — from micro to maxi.</p>
+</div>
+
+<section class="product-section">
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All styles</button>
+    <button class="filter-btn" onclick="filterProducts('midi', this)">Midi</button>
+    <button class="filter-btn" onclick="filterProducts('maxi', this)">Maxi</button>
+    <button class="filter-btn" onclick="filterProducts('mini', this)">Mini</button>
+    <button class="filter-btn" onclick="filterProducts('pencil', this)">Pencil</button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<div id="toast">✓ Added to cart</div>
+
+<footer>
+  <p class="footer-brand">The Potelee Shop</p>
+  <div class="footer-socials">
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+  </div>
+  <p>Powered with love by Winnie Happi &copy; 2024</p>
+</footer>
+
+<script>
+  const products = [
+    { id:1, name:'Floral Midi Wrap', price:'$115.00', img:'skirtimage/skirt1.png', tag:'Bestseller', style:'midi', sizes:['1X','2X','3X','4X'] },
+    { id:2, name:'Satin Maxi Skirt', price:'$138.00', img:'skirtimage/skirt2.png', tag:'New in', style:'maxi', sizes:['1X','2X','3X'] },
+    { id:3, name:'Leather-Look Pencil', price:'$125.00', img:'skirtimage/skirt3.png', tag:'', style:'pencil', sizes:['2X','3X','4X'] },
+    { id:4, name:'Denim Mini Skirt', price:'$95.00', img:'skirtimage/skirt4.png', tag:'Fan fave', style:'mini', sizes:['1X','2X','3X','4X'] },
+    { id:5, name:'Pleated Midi Skirt', price:'$120.00', img:'skirtimage/skirt5.png', tag:'', style:'midi', sizes:['1X','2X','3X'] },
+    { id:6, name:'Boho Maxi with Slit', price:'$145.00', img:'skirtimage/skirt6.png', tag:'New in', style:'maxi', sizes:['2X','3X','4X','5X'] },
+    { id:7, name:'Ruched Bodycon Mini', price:'$98.00', img:'skirtimage/skirt7.png', tag:'', style:'mini', sizes:['1X','2X','3X'] },
+    { id:8, name:'A-Line Midi Skirt', price:'$118.00', img:'skirtimage/skirt8.png', tag:'', style:'midi', sizes:['2X','3X','4X'] },
+    { id:9, name:'Floral Maxi with Tie', price:'$140.00', img:'skirtimage/skirt9.png', tag:'Summer pick', style:'maxi', sizes:['1X','2X','3X','4X'] },
+    { id:10, name:'High-Waist Pencil', price:'$112.00', img:'skirtimage/skirt10.png', tag:'', style:'pencil', sizes:['1X','2X','3X'] },
+    { id:11, name:'Cargo Midi Skirt', price:'$128.00', img:'skirtimage/skirt11.png', tag:'', style:'midi', sizes:['2X','3X','4X'] },
+    { id:12, name:'Sequin Mini Skirt', price:'$108.00', img:'skirtimage/skirt12.png', tag:'', style:'mini', sizes:['1X','2X','3X','4X','5X'] },
+  ];
+
+  function renderGrid(items) {
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = items.map(p => `
+      <div class="product-card" data-style="${p.style}">
+        <div class="product-img">
+          <img src="${p.img}" alt="${p.name}" onerror="this.parentElement.style.background='var(--blush-lt)'; this.style.display='none'">
+          ${p.tag ? `<span class="badge">${p.tag}</span>` : ''}
+        </div>
+        <div class="product-body">
+          <p class="product-name">${p.name}</p>
+          <p class="product-price">${p.price}</p>
+          <div class="product-sizes">${p.sizes.map(s => `<span class="size-chip">${s}</span>`).join('')}</div>
+          <button class="add-to-cart" onclick="addToCart(${p.id}, this)">Add to cart</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterProducts(style, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filtered = style === 'all' ? products : products.filter(p => p.style === style);
+    renderGrid(filtered);
+  }
+
+  function addToCart(id, btn) {
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    if (!cart.includes(String(id))) {
+      cart.push(String(id));
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+    btn.textContent = '✓ Added';
+    btn.classList.add('added');
+    setTimeout(() => { btn.textContent = 'Add to cart'; btn.classList.remove('added'); }, 2000);
+    showToast();
+  }
+
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  renderGrid(products);
+</script>
+<script src="../js/potelee-ai.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Winnie Happi" />
+  <meta name="description" content="Shop plus-size dresses at The Potelee Shop" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/potelee.css" />
+  <title>Dresses — The Potelee Shop</title>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="../index.html">Potelee</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="product1.html">Jeans</a></li>
+    <li><a href="product2.html" class="active">Dresses</a></li>
+    <li><a href="product3.html">Tops</a></li>
+    <li><a href="product4.html">Skirts</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <a href="cart.html" class="nav-cart"><i class="fa-solid fa-bag-shopping"></i> Cart</a>
+</nav>
+
+<div class="page-banner">
+  <span class="eyebrow">Collection</span>
+  <h1>Our Dresses</h1>
+  <p>From brunch to black-tie, every silhouette cut to celebrate your figure.</p>
+</div>
+
+<section class="product-section">
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All styles</button>
+    <button class="filter-btn" onclick="filterProducts('casual', this)">Casual</button>
+    <button class="filter-btn" onclick="filterProducts('formal', this)">Formal</button>
+    <button class="filter-btn" onclick="filterProducts('maxi', this)">Maxi</button>
+    <button class="filter-btn" onclick="filterProducts('mini', this)">Mini</button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<div id="toast">✓ Added to cart</div>
+
+<footer>
+  <p class="footer-brand">The Potelee Shop</p>
+  <div class="footer-socials">
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+  </div>
+  <p>Powered with love by Winnie Happi &copy; 2024</p>
+</footer>
+
+<script>
+  const products = [
+    { id:1, name:'Floral Wrap Maxi', price:'$145.00', img:'dressimages/dress1.png', tag:'Bestseller', style:'maxi', sizes:['1X','2X','3X','4X'] },
+    { id:2, name:'Linen Shift Dress', price:'$122.00', img:'dressimages/dress2.png', tag:'New in', style:'casual', sizes:['1X','2X','3X'] },
+    { id:3, name:'Velvet Bodycon', price:'$160.00', img:'dressimages/dress3.png', tag:'', style:'formal', sizes:['2X','3X','4X'] },
+    { id:4, name:'Ruched Midi Dress', price:'$135.00', img:'dressimages/dress4.png', tag:'Fan fave', style:'casual', sizes:['1X','2X','3X','4X'] },
+    { id:5, name:'Off-Shoulder Maxi', price:'$150.00', img:'dressimages/dress5.png', tag:'', style:'maxi', sizes:['1X','2X','3X'] },
+    { id:6, name:'Sequin Gown', price:'$175.00', img:'dressimages/dress6.png', tag:'New in', style:'formal', sizes:['2X','3X','4X','5X'] },
+    { id:7, name:'Denim Mini Dress', price:'$118.00', img:'dressimages/dress7.png', tag:'', style:'mini', sizes:['1X','2X','3X'] },
+    { id:8, name:'Boho Maxi with Slits', price:'$142.00', img:'dressimages/dress8.png', tag:'', style:'maxi', sizes:['2X','3X','4X'] },
+    { id:9, name:'Blazer Mini Dress', price:'$130.00', img:'dressimages/dress9.png', tag:'Summer pick', style:'mini', sizes:['1X','2X','3X','4X'] },
+    { id:10, name:'Satin Slip Dress', price:'$138.00', img:'dressimages/dress10.png', tag:'', style:'formal', sizes:['1X','2X','3X'] },
+    { id:11, name:'Crochet Sundress', price:'$128.00', img:'dressimages/dress11.png', tag:'', style:'casual', sizes:['2X','3X','4X'] },
+    { id:12, name:'Wrap Floral Mini', price:'$120.00', img:'dressimages/dress12.png', tag:'', style:'mini', sizes:['1X','2X','3X','4X','5X'] },
+  ];
+
+  function renderGrid(items) {
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = items.map(p => `
+      <div class="product-card" data-style="${p.style}">
+        <div class="product-img">
+          <img src="${p.img}" alt="${p.name}" onerror="this.parentElement.style.background='var(--blush-lt)'; this.style.display='none'">
+          ${p.tag ? `<span class="badge">${p.tag}</span>` : ''}
+        </div>
+        <div class="product-body">
+          <p class="product-name">${p.name}</p>
+          <p class="product-price">${p.price}</p>
+          <div class="product-sizes">${p.sizes.map(s => `<span class="size-chip">${s}</span>`).join('')}</div>
+          <button class="add-to-cart" onclick="addToCart(${p.id}, this)">Add to cart</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterProducts(style, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filtered = style === 'all' ? products : products.filter(p => p.style === style);
+    renderGrid(filtered);
+  }
+
+  function addToCart(id, btn) {
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    if (!cart.includes(String(id))) {
+      cart.push(String(id));
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+    btn.textContent = '✓ Added';
+    btn.classList.add('added');
+    setTimeout(() => { btn.textContent = 'Add to cart'; btn.classList.remove('added'); }, 2000);
+    showToast();
+  }
+
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  renderGrid(products);
+</script>
+<script src="../js/potelee-ai.js"></script>
+</body>
+</html>

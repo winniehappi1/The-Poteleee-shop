@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Winnie Happi" />
+  <meta name="description" content="Contact The Potelee Shop" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/potelee.css" />
+  <style>
+    .contact-body {
+      max-width: 1000px; margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start;
+    }
+
+    /* left info panel */
+    .contact-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; margin-bottom: 0.75rem;
+    }
+    .contact-info > p {
+      color: var(--muted); font-size: 0.95rem; line-height: 1.75; margin-bottom: 2rem;
+    }
+    .info-item {
+      display: flex; align-items: flex-start; gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .info-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--blush-lt); display: flex; align-items: center; justify-content: center;
+      color: var(--blush-dk); font-size: 0.95rem; flex-shrink: 0;
+    }
+    .info-text strong { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink); margin-bottom: 0.15rem; }
+    .info-text span { font-size: 0.9rem; color: var(--muted); }
+
+    .contact-img {
+      margin-top: 2rem; border-radius: 16px; overflow: hidden;
+      aspect-ratio: 4/3; background: var(--blush-lt);
+    }
+    .contact-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* form */
+    .contact-form-card {
+      background: var(--white); border-radius: 20px;
+      box-shadow: var(--shadow); padding: 2.5rem;
+    }
+    .contact-form-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; margin-bottom: 0.4rem;
+    }
+    .contact-form-card > p {
+      font-size: 0.88rem; color: var(--muted); margin-bottom: 2rem;
+    }
+
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+    .field label { font-size: 0.78rem; font-weight: 500; color: var(--ink); }
+    .field input,
+    .field select,
+    .field textarea {
+      border: 1.5px solid #E8DDE5; border-radius: var(--radius);
+      padding: 0.7rem 1rem; font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; color: var(--ink); background: var(--cream);
+      outline: none; transition: border-color 0.2s; width: 100%;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus { border-color: var(--blush); }
+    .field textarea { resize: vertical; min-height: 130px; }
+
+    .submit-btn {
+      width: 100%; background: var(--ink); color: var(--white);
+      border: none; border-radius: 999px; padding: 0.9rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; transition: background 0.2s, transform 0.15s;
+      margin-top: 0.5rem;
+    }
+    .submit-btn:hover { background: var(--mauve); transform: translateY(-1px); }
+
+    .success-msg {
+      display: none; background: var(--sage-lt); border: 1px solid var(--sage);
+      border-radius: var(--radius); padding: 1rem 1.25rem;
+      font-size: 0.88rem; color: #3a6b40; margin-top: 1rem; text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .contact-body { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="../index.html">Potelee</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="product1.html">Jeans</a></li>
+    <li><a href="product2.html">Dresses</a></li>
+    <li><a href="product3.html">Tops</a></li>
+    <li><a href="product4.html">Skirts</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <a href="cart.html" class="nav-cart"><i class="fa-solid fa-bag-shopping"></i> Cart</a>
+</nav>
+
+<div class="page-banner">
+  <span class="eyebrow">Say hello</span>
+  <h1>Contact Us</h1>
+  <p>Questions, styling help, or just want to say hi? We'd love to hear from you.</p>
+</div>
+
+<div class="contact-body">
+
+  <div class="contact-info">
+    <p class="section-label">Reach out</p>
+    <h2>We're here for you</h2>
+    <p>With our dedication to diversity and style, we strive to ensure every girl finds her perfect outfit — embracing her unique beauty and confidence.</p>
+
+    <div class="info-item">
+      <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+      <div class="info-text">
+        <strong>Phone</strong>
+        <span>682-408-4480</span>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+      <div class="info-text">
+        <strong>Email</strong>
+        <span>winniehappi@poteleeshop.com</span>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon"><i class="fa-brands fa-instagram"></i></div>
+      <div class="info-text">
+        <strong>Instagram</strong>
+        <span>@poteleeshop</span>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+      <div class="info-text">
+        <strong>Response time</strong>
+        <span>Within 24–48 hours</span>
+      </div>
+    </div>
+
+    <div class="contact-img">
+      <img src="../images/contact.jpeg" alt="The Potelee Shop" onerror="this.style.display='none'" />
+    </div>
+  </div>
+
+  <div class="contact-form-card">
+    <h2>Send us a message</h2>
+    <p>Fill out the form below and we'll get back to you shortly.</p>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="firstName">First name</label>
+        <input type="text" id="firstName" placeholder="Your first name" />
+      </div>
+      <div class="field">
+        <label for="lastName">Last name</label>
+        <input type="text" id="lastName" placeholder="Your last name" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email address</label>
+      <input type="email" id="email" placeholder="you@example.com" />
+    </div>
+
+    <div class="field">
+      <label for="country">Country</label>
+      <select id="country">
+        <option value="">Select your country</option>
+        <option value="USA">United States</option>
+        <option value="Canada">Canada</option>
+        <option value="Cameroon">Cameroon</option>
+        <option value="UK">United Kingdom</option>
+        <option value="France">France</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="subject">Subject</label>
+      <select id="subject">
+        <option value="">What's this about?</option>
+        <option value="order">Order question</option>
+        <option value="styling">Styling help</option>
+        <option value="sizing">Sizing advice</option>
+        <option value="wholesale">Wholesale inquiry</option>
+        <option value="other">Something else</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" placeholder="Tell us what's on your mind…"></textarea>
+    </div>
+
+    <button class="submit-btn" onclick="submitForm()">Send message &rarr;</button>
+    <div class="success-msg" id="successMsg">
+      ✓ Message sent! We'll get back to you within 24–48 hours.
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p class="footer-brand">The Potelee Shop</p>
+  <div class="footer-socials">
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+  </div>
+  <p>Powered with love by Winnie Happi &copy; 2024</p>
+</footer>
+
+<script>
+  function submitForm() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!firstName || !email || !message) {
+      alert('Please fill in your name, email, and message before sending.');
+      return;
+    }
+    document.getElementById('successMsg').style.display = 'block';
+    document.querySelector('.submit-btn').textContent = '✓ Sent!';
+    document.querySelector('.submit-btn').style.background = 'var(--sage)';
+    document.querySelector('.submit-btn').style.color = 'var(--ink)';
+  }
+</script>
+
+<script src="../js/potelee-ai.js"></script>
+</body>
+</html>

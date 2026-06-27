@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Winnie Happi" />
+  <meta name="description" content="Your cart — The Potelee Shop" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/potelee.css" />
+  <style>
+    .cart-body {
+      max-width: 900px; margin: 0 auto; padding: 3.5rem 2rem 6rem;
+    }
+    .cart-header-row {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .cart-header-row h1 {
+      font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700;
+    }
+    .cart-count { font-size: 0.9rem; color: var(--muted); }
+
+    .empty-state {
+      text-align: center; padding: 5rem 2rem;
+      background: var(--white); border-radius: 20px; box-shadow: var(--shadow);
+    }
+    .empty-state .empty-icon { font-size: 3rem; color: var(--blush); margin-bottom: 1rem; }
+    .empty-state h2 {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.5rem;
+    }
+    .empty-state p { color: var(--muted); margin-bottom: 1.5rem; }
+
+    .cart-item {
+      background: var(--white); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1rem;
+    }
+    .cart-item-thumb {
+      width: 80px; height: 80px; border-radius: 10px;
+      background: var(--blush-lt); overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blush-dk); font-size: 1.5rem;
+    }
+    .cart-item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .cart-item-info { flex: 1; }
+    .cart-item-info .cat { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blush-dk); }
+    .cart-item-info .name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 500; margin: 0.15rem 0; }
+    .cart-item-info .price { font-size: 0.9rem; color: var(--muted); }
+    .remove-btn {
+      background: none; border: none; cursor: pointer; color: var(--muted);
+      font-size: 1rem; padding: 0.4rem; transition: color 0.2s;
+      border-radius: 50%; width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .remove-btn:hover { background: var(--blush-lt); color: var(--blush-dk); }
+
+    .cart-summary {
+      background: var(--white); border-radius: 20px;
+      box-shadow: var(--shadow); padding: 2rem; margin-top: 2rem;
+    }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.9rem; color: var(--muted); padding: 0.5rem 0;
+      border-bottom: 1px solid var(--blush-lt);
+    }
+    .summary-row:last-of-type { border: none; }
+    .summary-row.total {
+      font-size: 1.1rem; font-weight: 500; color: var(--ink); padding-top: 1rem;
+    }
+    .checkout-btn {
+      width: 100%; background: var(--ink); color: var(--white);
+      border: none; border-radius: 999px; padding: 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+      cursor: pointer; transition: background 0.2s; margin-top: 1.25rem;
+    }
+    .checkout-btn:hover { background: var(--mauve); }
+    .clear-btn {
+      width: 100%; background: transparent; color: var(--muted);
+      border: 1.5px solid #E8DDE5; border-radius: 999px; padding: 0.75rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+      cursor: pointer; transition: all 0.2s; margin-top: 0.75rem;
+    }
+    .clear-btn:hover { border-color: var(--blush-dk); color: var(--blush-dk); }
+
+    @media (max-width: 600px) {
+      .cart-item { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="../index.html">Potelee</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="product1.html">Jeans</a></li>
+    <li><a href="product2.html">Dresses</a></li>
+    <li><a href="product3.html">Tops</a></li>
+    <li><a href="product4.html">Skirts</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <a href="cart.html" class="nav-cart" style="background:var(--mauve)"><i class="fa-solid fa-bag-shopping"></i> Cart</a>
+</nav>
+
+<div class="page-banner">
+  <span class="eyebrow">My cart</span>
+  <h1>Your bag</h1>
+  <p>Review your selections before checking out.</p>
+</div>
+
+<div class="cart-body">
+  <div class="cart-header-row">
+    <h1>Shopping bag</h1>
+    <span class="cart-count" id="cartCount">0 items</span>
+  </div>
+
+  <div id="cartItems"></div>
+
+  <div id="cartSummary" style="display:none">
+    <div class="cart-summary">
+      <div class="summary-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+      <div class="summary-row"><span>Shipping</span><span>Calculated at checkout</span></div>
+      <div class="summary-row total"><span>Estimated total</span><span id="total">$0.00</span></div>
+      <button class="checkout-btn" onclick="alert('Checkout coming soon! Thank you for shopping with Potelee. ✨')">Proceed to checkout &rarr;</button>
+      <button class="clear-btn" onclick="clearCart()">Clear bag</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-brand">The Potelee Shop</p>
+  <div class="footer-socials">
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+  </div>
+  <p>Powered with love by Winnie Happi &copy; 2024</p>
+</footer>
+
+<script>
+  const catalog = {
+    jeans: [
+      { id:'1', name:'High-Rise Skinny', price:110, img:'jeansimages/jeans1.png' },
+      { id:'2', name:'Wide-Leg Trouser Jean', price:130, img:'jeansimages/jeans2.png' },
+      { id:'3', name:'Straight Relaxed Jean', price:120, img:'jeansimages/jeans3.png' },
+      { id:'4', name:'High-Rise Flare', price:125, img:'jeansimages/jeans4.png' },
+    ],
+    dresses: [
+      { id:'1', name:'Floral Wrap Maxi', price:145, img:'dressimages/dress1.png' },
+      { id:'2', name:'Linen Shift Dress', price:122, img:'dressimages/dress2.png' },
+      { id:'3', name:'Velvet Bodycon', price:160, img:'dressimages/dress3.png' },
+    ],
+    tops: [
+      { id:'1', name:'Linen Button-Down', price:110, img:'topimages/top1.png' },
+      { id:'2', name:'Ruched Corset Top', price:95, img:'topimages/top2.png' },
+    ],
+    skirts: [
+      { id:'1', name:'Floral Midi Wrap', price:115, img:'skirtimage/skirt1.png' },
+      { id:'2', name:'Satin Maxi Skirt', price:138, img:'skirtimage/skirt2.png' },
+    ]
+  };
+
+  function getDisplayItems() {
+    const raw = JSON.parse(localStorage.getItem('cart') || '[]');
+    return raw.map((id, idx) => {
+      const categories = Object.entries(catalog);
+      const cat = categories[idx % categories.length];
+      const items = cat[1];
+      const item = items[Number(id) % items.length] || items[0];
+      return { ...item, category: cat[0], uid: `${cat[0]}-${id}-${idx}` };
+    });
+  }
+
+  function renderCart() {
+    const items = getDisplayItems();
+    const container = document.getElementById('cartItems');
+    const countEl = document.getElementById('cartCount');
+    const summary = document.getElementById('cartSummary');
+
+    countEl.textContent = `${items.length} item${items.length !== 1 ? 's' : ''}`;
+
+    if (items.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+          <h2>Your bag is empty</h2>
+          <p>Looks like you haven't added anything yet — let's fix that.</p>
+          <a href="../index.html" class="btn-primary">Start shopping</a>
+        </div>`;
+      summary.style.display = 'none';
+      return;
+    }
+
+    let total = 0;
+    container.innerHTML = items.map((item, idx) => {
+      total += item.price;
+      return `
+        <div class="cart-item" id="item-${idx}">
+          <div class="cart-item-thumb">
+            <img src="${item.img}" alt="${item.name}" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-shirt\\'></i>'">
+          </div>
+          <div class="cart-item-info">
+            <p class="cat">${item.category}</p>
+            <p class="name">${item.name}</p>
+            <p class="price">$${item.price.toFixed(2)}</p>
+          </div>
+          <button class="remove-btn" onclick="removeItem(${idx})" aria-label="Remove item">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>`;
+    }).join('');
+
+    document.getElementById('subtotal').textContent = `$${total.toFixed(2)}`;
+    document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+    summary.style.display = 'block';
+  }
+
+  function removeItem(idx) {
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    cart.splice(idx, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  function clearCart() {
+    localStorage.removeItem('cart');
+    renderCart();
+  }
+
+  renderCart();
+</script>
+
+<script src="../js/potelee-ai.js"></script>
+</body>
+</html>

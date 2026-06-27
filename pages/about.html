@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Winnie Happi" />
+  <meta name="description" content="About The Potelee Shop — A plus-size boutique by Winnie Happi" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/potelee.css" />
+  <style>
+    .about-body { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem 6rem; }
+
+    .about-intro {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+      margin-bottom: 5rem;
+    }
+    .about-intro-text p {
+      color: var(--muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.1rem;
+    }
+    .about-img-wrap {
+      border-radius: 20px; overflow: hidden;
+      aspect-ratio: 4/5; background: var(--blush-lt);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .about-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .about-img-wrap .img-label {
+      position: absolute; bottom: 1.25rem; left: 1.25rem;
+      background: var(--white); border-radius: 999px;
+      padding: 0.4rem 1rem; font-size: 0.78rem; font-weight: 500;
+      color: var(--mauve);
+    }
+
+    .values-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem; margin-bottom: 5rem;
+    }
+    .value-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 1.75rem 1.5rem; box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .value-icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--blush-lt); display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin: 0 auto 1rem; color: var(--blush-dk);
+    }
+    .value-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 500; margin-bottom: 0.4rem; color: var(--ink);
+    }
+    .value-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    .team-section { text-align: center; margin-bottom: 3rem; }
+    .team-grid {
+      display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+    }
+    .team-card {
+      background: var(--white); border-radius: 20px;
+      box-shadow: var(--shadow); overflow: hidden;
+      width: 300px; text-align: center;
+    }
+    .team-card .team-img {
+      height: 340px; overflow: hidden; background: var(--blush-lt);
+    }
+    .team-card .team-img img { width: 100%; height: 100%; object-fit: cover; }
+    .team-card .team-body { padding: 1.5rem; }
+    .team-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700; margin-bottom: 0.2rem;
+    }
+    .team-card .role {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--blush-dk); margin-bottom: 0.75rem;
+    }
+    .team-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 0.6rem; }
+    .team-card .email { font-size: 0.82rem; color: var(--mauve); }
+    .team-card .contact-btn {
+      display: inline-block; margin-top: 1rem;
+      background: var(--ink); color: var(--white);
+      border-radius: 999px; padding: 0.55rem 1.4rem;
+      font-size: 0.82rem; font-weight: 500; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .team-card .contact-btn:hover { background: var(--mauve); }
+
+    @media (max-width: 768px) {
+      .about-intro { grid-template-columns: 1fr; gap: 2rem; }
+      .about-intro-text { order: 2; }
+      .about-img-wrap { order: 1; aspect-ratio: 3/2; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="../index.html">Potelee</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="product1.html">Jeans</a></li>
+    <li><a href="product2.html">Dresses</a></li>
+    <li><a href="product3.html">Tops</a></li>
+    <li><a href="product4.html">Skirts</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+  </ul>
+  <a href="cart.html" class="nav-cart"><i class="fa-solid fa-bag-shopping"></i> Cart</a>
+</nav>
+
+<div class="page-banner">
+  <span class="eyebrow">Our story</span>
+  <h1>About The Potelee Shop</h1>
+  <p>Born from a belief that every plus-size woman deserves fashion that truly fits her life.</p>
+</div>
+
+<div class="about-body">
+
+  <div class="about-intro">
+    <div class="about-intro-text">
+      <p class="section-label">Who we are</p>
+      <h2 class="section-title">Fashion that <em style="font-style:italic; color:var(--mauve)">celebrates</em> every body</h2>
+      <p>Welcome to The Potelee Shop — your premier destination for plus-size fashion. We were founded on a simple but powerful idea: that clothing should be a source of joy and confidence, not frustration.</p>
+      <p>At Potelee, we celebrate diversity and empower confidence through our curated collection of trendy and chic clothing for every occasion. Every piece in our shop is chosen with one question in mind: does this flatter, fit, and make a plus-size woman feel amazing?</p>
+      <p>Explore our inclusive range of stylish outfits, designed to fit and flatter every curve. Join us in embracing your unique style and expressing yourself with confidence.</p>
+      <a href="product1.html" class="btn-primary" style="margin-top:0.5rem;">Shop the collection</a>
+    </div>
+    <div class="about-img-wrap">
+      <img src="../images/aboutphoto.jpeg" alt="Winnie Happi, founder of The Potelee Shop" onerror="this.style.display='none'" />
+      <span class="img-label">✦ Winnie Happi, Founder</span>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-bottom:2.5rem;">
+    <p class="section-label">What drives us</p>
+    <h2 class="section-title">Our values</h2>
+  </div>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon"><i class="fa-solid fa-heart"></i></div>
+      <h3>Body positivity</h3>
+      <p>We believe beauty comes in every size. Our shop is a judgement-free zone, always.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon"><i class="fa-solid fa-star"></i></div>
+      <h3>Inclusive sizing</h3>
+      <p>Every piece is available in sizes 1X–5X. No afterthought sizing here — it's the point.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon"><i class="fa-solid fa-sparkles" style="font-size:1.1rem"></i></div>
+      <h3>Curated style</h3>
+      <p>We handpick every item for its fit, quality, and trend-forward design.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon"><i class="fa-solid fa-users"></i></div>
+      <h3>Community first</h3>
+      <p>The Potelee community is a sisterhood. We celebrate each other, always.</p>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <p class="section-label">Meet the founder</p>
+    <h2 class="section-title" style="margin-bottom:2.5rem;">The team</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-img">
+          <img src="../images/aboutphoto.jpeg" alt="Winnie Happi" onerror="this.style.display='none'" />
+        </div>
+        <div class="team-body">
+          <h2>Winnie Happi</h2>
+          <p class="role">CEO &amp; Founder</p>
+          <p>Body-positive activist and fashion lover. I started Potelee because every plus-size girlie deserves to dress beautifully, confidently, and without compromise.</p>
+          <p class="email">winniehappi@poteleeshop.com</p>
+          <a href="contact.html" class="contact-btn">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p class="footer-brand">The Potelee Shop</p>
+  <div class="footer-socials">
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+  </div>
+  <p>Powered with love by Winnie Happi &copy; 2024</p>
+</footer>
+
+<script src="../js/potelee-ai.js"></script>
+</body>
+</html>
