@@ -162,7 +162,7 @@ git push -u origin main
 MS Data Science — University of Texas at Austin
 Body-positive activist & founder of The Potelee Shop
 
- winniehappi@poteleeshop.com
+winnietchoko123@gmail.com
  682-408-4480
 
 ---
