@@ -1,170 +1,99 @@
 # The Potelee Shop
 
-> A plus-size women's boutique website with an AI-powered personal style assistant — built with HTML, CSS, and JavaScript, powered by the Claude API.
+A plus-size women's boutique website with **Posi**, an AI style assistant. Built with HTML, CSS, JavaScript and the Claude API.
 
----
+## Features
+
+### Shopping
+- Four categories: jeans, dresses, tops and skirts
+- Filters on each category page, such as high-rise, wide-leg or straight jeans
+- Size chips on every product card
+- Add to cart with a confirmation message
+- Responsive layout for desktop, tablet and mobile
+
+### Posi, the AI Style Assistant
+Posi is a floating chat bubble on every page, powered by `claude-sonnet-4-6`. It is given the product catalog, including names, prices, sizes, fits and occasions.
+
+| Mode | When it starts | What it does |
+|---|---|---|
+| Style chat | By default | Gives outfit advice for an occasion or vibe |
+| Size help | A customer asks about sizing | Suggests a size (1X to 5X) from measurements |
+| Build an outfit | "Build me a look" | Puts together an outfit from catalog items |
+
+### Cart and Contact
+- The cart is saved in the browser with `localStorage`, with item removal and an automatic subtotal
+- The contact form validates entries and shows a success message
+
+**Current limits:** Checkout is a placeholder, and the contact form does not send messages yet.
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Structure and styling | HTML5, CSS3 (Grid, Flexbox, custom properties) |
+| Interactivity | Vanilla JavaScript (ES6+) |
+| AI | Anthropic Claude API |
+| Icons and fonts | Font Awesome 6.5, Google Fonts |
 
 ## Project Structure
 
 ```
 The potelee shop/
-
- index.html # Homepage with hero, shop grid, mission strip
- product1.html # Jeans collection page
- product2.html # Dresses collection page
- product3.html # Tops collection page
- product4.html # Skirts collection page
- about.html # About page with founder bio and values
- contact.html # Contact page with form
- cart.html # Shopping cart page
-
- potelee.css # Shared stylesheet for all pages
- potelee-ai.js # Posi AI assistant — floating chat bubble
-
- images/ # Root-level images (hero, category cards, etc.)
- curvysihlouette.png
- plussize.jpeg
- dressps.png
- tops.png
- skirt.png
- contact.jpeg
- aboutphoto.jpeg
-
- jeansimages/ # Jeans product images (jeans1.png … jeans12.png)
- dressimages/ # Dress product images (dress1.png … dress12.png)
- topimages/ # Tops product images (top1.png … top12.png)
- skirtimage/ # Skirt product images (skirt1.png … skirt12.png)
+├── index.html          # Homepage
+├── product1.html       # Jeans
+├── product2.html       # Dresses
+├── product3.html       # Tops
+├── product4.html       # Skirts
+├── about.html          # Founder story and values
+├── contact.html        # Contact form
+├── cart.html           # Shopping cart
+├── potelee.css         # Shared styles
+├── potelee-ai.js       # Posi assistant
+├── images/             # Hero, category and About page images
+├── jeansimages/        # jeans1.png to jeans12.png
+├── dressimages/        # dress1.png to dress12.png
+├── topimages/          # top1.png to top12.png
+└── skirtimage/         # skirt1.png to skirt12.png
 ```
 
----
+## Run Locally
 
-## Features
+1. Install the **Live Server** extension in VS Code.
+2. Open the project folder.
+3. Right-click `index.html` and choose **Open with Live Server**.
 
-### Shop Pages
-- **4 product categories** — Jeans, Dresses, Tops, Skirts
-- **Filter buttons** on each product page (e.g. High-rise / Wide-leg / Straight for Jeans)
-- **Add to Cart** with toast notification and localStorage persistence
-- **Size chips** displayed on every product card
-- **Responsive grid** — works on desktop, tablet, and mobile
+The site opens at `http://127.0.0.1:5500/index.html`.
 
-### Posi — AI Style Assistant
-Posi is a floating chat bubble (``) that lives in the bottom-right corner of **every page**. It is powered by the Claude API (claude-sonnet-4-6) and has three modes:
+## AI Setup
 
-| Mode | Trigger | What it does |
-|------|---------|--------------|
-| Style chat | Default | Conversational outfit advice based on occasion or vibe |
-| Size help | Customer mentions sizing | Recommends the right size (1X–5X) based on measurements |
-| Build outfit | "Build me a look" | Assembles a complete outfit from real catalog items |
+Posi's direct API calls work in the Claude.ai artifact environment. To use it locally or on a live site:
 
-Posi knows the entire product catalog — every item name, price, size range, fit type, and occasion — so recommendations are always grounded in what the shop actually carries.
+1. Create a small backend, for example with Express or Flask.
+2. Store your Anthropic API key in an environment variable. Never commit it or put it in `potelee-ai.js`.
+3. Point `potelee-ai.js` to your backend.
 
-### Cart
-- Items added across all product pages are stored in `localStorage`
-- Cart page displays all saved items with a remove button
-- Subtotal calculated automatically
-- Checkout button placeholder (ready to connect to a payment provider)
-
-### Contact Form
-- First name, last name, email, country, subject, and message fields
-- Client-side validation — shows a success message on submit
-- No backend required (ready to connect to Formspree, EmailJS, etc.)
-
----
-
-## Running Locally (VS Code)
-
-1. **Install the Live Server extension**
- - Open VS Code → Extensions (`Ctrl+Shift+X`) → search **Live Server** by Ritwick Dey → Install
-
-2. **Open your project folder**
- - `File → Open Folder` → select the **"The potelee shop"** folder
-
-3. **Launch**
- - Right-click `index.html` in the Explorer panel
- - Click **"Open with Live Server"**
- - Your browser opens at `http://127.0.0.1:5500/index.html`
-
-> Always use Live Server — opening HTML files directly from Finder/Explorer will break the CSS and the AI assistant.
-
----
-
-## API Key Setup
-
-The Posi AI assistant calls the Anthropic Claude API. For local development, the key is handled by the Claude.ai artifact environment. Before deploying to a live server you should move the API call to a backend to protect your key.
-
-**Recommended approach for deployment:**
-1. Create a simple Express.js or Python Flask backend endpoint
-2. Store your key in an environment variable (`.env` file, never commit this)
-3. Point `potelee-ai.js` to your backend URL instead of the Anthropic API directly
-
----
-
-## Deploying to GitHub Pages
-
-```bash
-# 1. Initialize a git repo inside your project folder
-git init
-
-# 2. Add all files
-git add .
-
-# 3. Commit
-git commit -m "Initial commit — The Potelee Shop"
-
-# 4. Create a repo on GitHub, then push
-git remote add origin https://github.com/YOUR_USERNAME/potelee-shop.git
-git branch -M main
-git push -u origin main
-
-# 5. Enable GitHub Pages
-# Go to your repo → Settings → Pages → Source: main branch → Save
-# Your site will be live at: https://YOUR_USERNAME.github.io/potelee-shop/
-```
-
----
+GitHub Pages can host the website but not the backend, which needs its own host.
 
 ## Design System
 
 | Token | Value | Used for |
-|-------|-------|---------|
-| `--blush` | `#F2A7B8` | Accents, active states |
-| `--blush-lt` | `#FAE8EE` | Backgrounds, chat bubbles |
-| `--blush-dk` | `#C0587A` | Prices, links, hover states |
-| `--mauve` | `#8B5E7A` | Brand color, headings |
-| `--sage` | `#B5C9B1` | Success states, hero gradient |
-| `--ink` | `#2E1B2E` | Body text, buttons, footer |
+|---|---|---|
+| `--blush` | `#F2A7B8` | Accents and active states |
+| `--blush-lt` | `#FAE8EE` | Backgrounds and chat bubbles |
+| `--blush-dk` | `#C0587A` | Prices, links and hover states |
+| `--mauve` | `#8B5E7A` | Brand color and headings |
+| `--sage` | `#B5C9B1` | Success states and hero gradient |
+| `--ink` | `#2E1B2E` | Text, buttons and footer |
 | `--cream` | `#FDF8F5` | Page background |
 
-**Fonts:**
-- `Playfair Display` — headings and display text (editorial, feminine)
-- `DM Sans` — body text, buttons, UI (clean, modern)
+Headings use **Playfair Display**, and body text uses **DM Sans**.
+
+## About Me
+
+I'm **Winnie Happi**, founder of The Potelee Shop, a body-positive activist and a data professional with an MS in Data Science from UT Austin. I built this project to bring personal style help to plus-size shoppers. Connect with me on LinkedIn.
+
+<a href="https://www.linkedin.com/in/winnie-happi-799b96352/"><img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" width="30"></a>
 
 ---
 
-## Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Structure | HTML5 |
-| Styling | CSS3 (custom properties, CSS Grid, Flexbox) |
-| Interactivity | Vanilla JavaScript (ES6+) |
-| AI | Anthropic Claude API (`claude-sonnet-4-6`) |
-| Icons | Font Awesome 6.5 |
-| Fonts | Google Fonts |
-| Local storage | Browser `localStorage` (cart persistence) |
-| Dev server | VS Code Live Server |
-
----
-
-## ‍ Author
-
-**Winnie Happi**
-MS Data Science — University of Texas at Austin
-Body-positive activist & founder of The Potelee Shop
-
-winnietchoko123@gmail.com
- 682-408-4480
-
----
-
-*Powered with love by Winnie Happi © 2024*
+© 2024 Winnie Happi
